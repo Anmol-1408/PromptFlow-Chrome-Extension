@@ -1,0 +1,41 @@
+{
+    "manifest_version": 3,
+    "name": "PromptFlow",
+    "description": "A tool for creating and managing prompts",
+    "version": "1.0.0",
+    "icons": {
+        "16": "icon.svg",
+        "48": "icon.svg",
+        "128": "icon.svg"
+    },
+    "permissions": ["tabs", "activeTab", "scripting", "storage"],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "action": {
+        "default_popup": "index.html",
+        "default_icon": {
+            "16": "icon.svg",
+            "48": "icon.svg",
+            "128": "icon.svg"
+        }
+    },
+    "content_scripts": [
+        {
+            "js": [
+                "src/content.jsx"
+            ],
+            "matches": [
+                "<all_urls>",
+                "http://localhost/*",
+                "http://localhost:5678/*",
+                "https://localhost/*",
+                "https://localhost:5678/*"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "background": {
+        "service_worker": "src/background.js"
+    }
+}
